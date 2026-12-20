@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c99a6b">
+  <title>Sizga kichik maktub</title>
+  <meta name="description" content="Ochib ko'ring, sizga aytadigan gapim bor.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:title" content="Sizga kichik maktub">
+  <meta property="og:description" content="Ochib ko'ring, sizga aytadigan gapim bor.">
+  <meta property="og:url" content="https://elyorbekorolov69-alt.github.io/mohira/">
+  <meta property="og:image" content="https://elyorbekorolov69-alt.github.io/mohira/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sizga kichik maktub">
+  <meta name="twitter:description" content="Ochib ko'ring, sizga aytadigan gapim bor.">
+  <meta name="twitter:image" content="https://elyorbekorolov69-alt.github.io/mohira/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bg" aria-hidden="true"></div>
+  <video id="intro" muted playsinline preload="auto" poster="assets/bg.jpg" aria-hidden="true">
+    <source src="assets/intro.mp4" type="video/mp4">
+  </video>
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <!-- Eshik -->
+  <div id="gate">
+    <div class="gate-box">
+      <p class="script-big">Sizga xat bor</p>
+      <button class="glass-btn" id="start" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="#e9798f"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Ochish
+      </button>
+    </div>
+  </div>
+
+  <button class="skip" id="skip" type="button" hidden>O'tkazib yuborish</button>
+
+  <!-- Asosiy sahifa -->
+  <main class="page" id="page" hidden>
+    <section class="card rise" id="card">
+
+      <!-- 0. Tug'ilgan kun tabrigi -->
+      <div class="stage active" id="s0">
+        <div class="emoji-big" aria-hidden="true">&#127874;</div>
+        <h1 class="hello">Tug'ilgan kuningiz bilan<span class="her"></span></h1>
+        <p class="body">Kecha sizning bayramingiz edi, shuning uchun avval shuni tabriklayman.</p>
+        <p class="body">Alloh umringizga baraka, sog'lik va baxt bersin. Orzularingiz ushalsin.</p>
+        <button class="glass-btn" data-next="s1" type="button">Davom etish</button>
+      </div>
+
+      <!-- 1. Xabar -->
+      <div class="stage" id="s1">
+        <p class="eyebrow">Bismillah</p>
+        <h1 class="hello">Assalomu alaykum<span class="her"></span></h1>
+        <p class="body">Sizga aytgan bir gapim bor edi. Lekin uni sovuqqina, ichimdagini aralashtirmay aytib yuborgandim.</p>
+        <p class="body">Shuning uchun uni to'g'ri aytish maqsadida shu sahifani tayyorladim. Savollarga o'zingizning fikringiz bilan javob bering.</p>
+        <button class="glass-btn" data-next="s2" type="button">Davom etish</button>
+        <p class="small notice" data-notice hidden>Javoblaringiz menga yetib boradi &#128522;</p>
+      </div>
+
+      <!-- 2. Jasorat yuklanmoqda -->
+      <div class="stage" id="s2">
+        <h2>Jasorat yuklanmoqda...</h2>
+        <div class="loader"><i id="bar"></i></div>
+        <p class="pct" id="pct">0%</p>
+        <p class="reaction" id="load-msg" aria-live="polite"></p>
+        <button class="glass-btn" id="load-next" data-next="s3" type="button" hidden>Mayli, ayta qolay</button>
+      </div>
+
+      <!-- 3. Savollar -->
+      <div class="stage" id="s3">
+        <div class="progress" id="progress"></div>
+        <h2 id="q-title"></h2>
+        <div class="options" id="q-options"></div>
+        <p class="reaction" id="q-reaction" aria-live="polite"></p>
+      </div>
+
+      <!-- 4. Oxirgi savol oldidan -->
+      <div class="stage" id="s4">
+        <h2>Endi eng muhim savol</h2>
+        <p class="body">Qanday javob bersangiz ham, o'zingizning haqiqiy javobingizni bering. Men uchun hurmatingiz o'zgarmaydi.</p>
+        <button class="glass-btn" data-next="s5" type="button">Davom etish</button>
+      </div>
+
+      <!-- 5. Asosiy savol -->
+      <div class="stage" id="s5">
+        <h2 class="big">Ko'nglingiz menga moyilmi?</h2>
+        <p class="small">Halol javob bering. "Yo'q" desangiz ham xafa bo'lmayman.</p>
+        <div class="answers" id="answers">
+          <button class="glass-btn yes" id="yes" type="button">Ha &#128155;</button>
+          <button class="glass-btn no" id="no" type="button">Yo'q</button>
+        </div>
+        <p class="hint" id="no-hint" aria-live="polite"></p>
+        <button class="linkbtn" id="polite" type="button">Menga o'ylash uchun vaqt kerak</button>
+      </div>
+
+      <!-- 6. Ha -->
+      <div class="stage" id="s6">
+        <div class="emoji-big" aria-hidden="true">&#128140;</div>
+        <h2>Rahmat<span class="her"></span></h2>
+        <p class="body">O'ylab qarasam, avval sizga faqat bo'la sifatida qaragan ekanman.</p>
+        <p class="body">Keyin xislatlaringiz, fikrlaringiz va javoblaringizga e'tibor berdim. Siz men o'zim orzu qilgan qizdek ekansiz.</p>
+        <p class="body">Avvalgi gapimni sovuqqina aytganim uchun kechiring. Bu safar ichimdagini aytdim. Shoshilmayman, qulay paytda o'zingiz yozing yoki ayting.</p>
+        <div class="contacts" data-contacts></div>
+      </div>
+
+      <!-- 8. Vaqt kerak yoki Yo'q -->
+      <div class="stage" id="s8">
+        <div class="emoji-big" aria-hidden="true">&#129293;</div>
+        <h2>Tushundim, rahmat</h2>
+        <p class="body" id="s8-text"></p>
+      </div>
+
+    </section>
+  </main>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <button id="music" class="music" type="button" aria-label="Musiqani yoqish">&#9834;</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
