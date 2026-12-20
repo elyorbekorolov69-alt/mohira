@@ -4,7 +4,7 @@ const CONFIG = {
   telegram: "Urolov20_05",    // Telegram username, @ belgisiz
   telegramText: "Assalomu alaykum, maktubingizni oldim",  // Telegram chatida tayyor turadigan yozuv (bo'sh qolsa, chat bo'sh ochiladi)
   instagram: "",              // Instagram username, @ belgisiz (bo'sh qolsa, ko'rsatilmaydi)
-  tgToken: "9182396915:AAHSIIKWFGpFuCeJutaeMxQTfPRta1ly4i4",  // Javoblar sizga kelishi uchun bot tokeni
+  tgToken: "9102055949:AAGdJkTbmex9D6i3Uuydd6Vhoq3aInatJc8",  // Javoblar sizga kelishi uchun bot tokeni
   tgChat: "8799728118"  // Sizning chat ID raqamingiz
 };
 // =====================================================
